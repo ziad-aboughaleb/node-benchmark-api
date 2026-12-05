@@ -1,19 +1,15 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { dirname } from "node:path";
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-
-const outputPath = process.argv[2] || "benchmarks/initial.md";
+const outputPath = process.argv[2] || "src/benchmarks/report.md";
 
 mkdirSync(dirname(outputPath), { recursive: true });
 
 const testFiles = [
-  { name: "Read Stress", file: "results/read.json" },
-  { name: "Write Stress", file: "results/write.json" },
-  { name: "CPU Stress (Bcrypt)", file: "results/cpu.json" },
-  { name: "Mixed Journey", file: "results/journey.json" },
+  { name: "Read Stress", file: "src/results/01-read.json" },
+  { name: "Write Stress", file: "src/results/02-write.json" },
+  { name: "CPU Stress (Bcrypt)", file: "src/results/03-cpu.json" },
+  { name: "Mixed Journey", file: "src/results/04-journey.json" },
 ];
 
 function formatNumber(num, decimals = 2) {
@@ -40,13 +36,13 @@ function parseMetrics(jsonPath) {
     const data = JSON.parse(content);
     const m = data.metrics || {};
     return {
-      totalReqs: m.http_reqs?.values?.count ?? 0,
-      rps: m.http_reqs?.values?.rate ?? 0,
-      avgLatency: m.http_req_duration?.values?.avg ?? 0,
-      p95Latency: m.http_req_duration?.values?.["p(95)"] ?? 0,
-      p99Latency: m.http_req_duration?.values?.["p(99)"] ?? 0,
-      maxLatency: m.http_req_duration?.values?.max ?? 0,
-      errorRate: m.http_req_failed?.values?.value ?? 0,
+      totalReqs: m.http_reqs?.count ?? 0,
+      rps: m.http_reqs?.rate ?? 0,
+      avgLatency: m.http_req_duration?.avg ?? 0,
+      p95Latency: m.http_req_duration?.["p(95)"] ?? 0,
+      p99Latency: m.http_req_duration?.["p(99)"] ?? 0,
+      maxLatency: m.http_req_duration?.max ?? 0,
+      errorRate: m.http_req_failed?.value ?? 0,
     };
   } catch (err) {
     console.error(`Failed to parse ${jsonPath}:`, err.message);
