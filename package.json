@@ -1,0 +1,28 @@
+{
+  "name": "node-benchmark-api",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Deliberately unoptimized Node.js REST API baseline for load testing",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node db/seed.js",
+    "test:read": "mkdir -p results && k6 run --summary-export=results/read.json tests/01-read.js",
+    "test:write": "mkdir -p results && k6 run --summary-export=results/write.json tests/02-write.js",
+    "test:cpu": "mkdir -p results && k6 run --summary-export=results/cpu.json tests/03-cpu.js",
+    "test:journey": "mkdir -p results && k6 run --summary-export=results/journey.json tests/04-journey.js",
+    "report": "node scripts/generate-report.js",
+    "test:all": "npm run seed && npm run test:read && npm run test:write && npm run seed && npm run test:cpu && npm run seed && npm run test:journey && npm run report -- benchmarks/initial.md"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "better-sqlite3": "^13.2.0",
+    "find-my-way": "^8.2.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "allowScripts": {
+    "better-sqlite3@13.2.0": true,
+    "bcrypt@6.0.0": true
+  }
+}
