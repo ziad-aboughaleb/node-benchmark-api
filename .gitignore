@@ -1,5 +1,7 @@
 node_modules/
 benchmark.db
+benchmark.db-shm
+benchmark.db-wal
 *.log
 .DS_Store
 coverage/
