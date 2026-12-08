@@ -1,181 +1,181 @@
 {
-  "metrics": {
-    "http_req_blocked": {
-      "avg": 0.008009270808221797,
-      "min": 0.000627,
-      "med": 0.002275,
-      "max": 7.592458,
-      "p(90)": 0.004932900000000001,
-      "p(95)": 0.009785449999999998,
-      "p(99)": 0.14626389999999978
-    },
-    "vus_max": {
-      "max": 2000,
-      "value": 2000,
-      "min": 2000
-    },
-    "http_req_connecting": {
-      "avg": 0.004019138964664088,
-      "min": 0,
-      "med": 0,
-      "max": 7.547623,
-      "p(90)": 0,
-      "p(95)": 0,
-      "p(99)": 0.10958984999999986
-    },
-    "data_sent": {
-      "count": 8191645,
-      "rate": 86422.16864663783
-    },
-    "http_req_duration": {
-      "max": 11154.558462,
-      "p(90)": 223.3382037,
-      "p(95)": 281.4634075499999,
-      "p(99)": 401.1336423099998,
-      "avg": 123.59746172429146,
-      "min": 0.027779,
-      "med": 22.573851,
-      "thresholds": {
-        "p(95)<300": false,
-        "p(99)<600": false
-      }
-    },
-    "http_req_receiving": {
-      "max": 1.149517,
-      "p(90)": 0.15288300000000002,
-      "p(95)": 0.19613189999999994,
-      "p(99)": 0.29676527999999985,
-      "avg": 0.050335275756518076,
-      "min": 0.00328,
-      "med": 0.015622500000000001
-    },
-    "http_req_tls_handshaking": {
-      "p(90)": 0,
-      "p(95)": 0,
-      "p(99)": 0,
-      "avg": 0,
-      "min": 0,
-      "med": 0,
-      "max": 0
-    },
-    "http_req_waiting": {
-      "p(99)": 401.0598018299999,
-      "avg": 123.53904665779075,
-      "min": 0.020947,
-      "med": 22.5075505,
-      "max": 11154.362813,
-      "p(90)": 223.3171183,
-      "p(95)": 281.4091957499999
-    },
-    "checks": {
-      "passes": 63052,
-      "fails": 0,
-      "value": 1
-    },
-    "http_reqs": {
-      "count": 63052,
-      "rate": 665.2010160972318
-    },
-    "http_req_duration{expected_response:true}": {
-      "min": 0.027779,
-      "med": 22.573851,
-      "max": 11154.558462,
-      "p(90)": 223.3382037,
-      "p(95)": 281.4634075499999,
-      "p(99)": 401.1336423099998,
-      "avg": 123.59746172429146
-    },
-    "vus": {
-      "value": 18,
-      "min": 13,
-      "max": 2000
-    },
-    "iterations": {
-      "count": 15763,
-      "rate": 166.30025402430795
-    },
-    "http_req_sending": {
-      "min": 0.001903,
-      "med": 0.00598,
-      "max": 1.64356,
-      "p(90)": 0.013869900000000001,
-      "p(95)": 0.021445249999999985,
-      "p(99)": 0.04601246999999999,
-      "avg": 0.008079790744147688
-    },
-    "data_received": {
-      "count": 15358836773,
-      "rate": 162036316.49227825
-    },
-    "iteration_duration": {
-      "p(95)": 5976.256224,
-      "p(99)": 14966.646475059999,
-      "avg": 5496.6720099435315,
-      "min": 5004.247858,
-      "med": 5157.3976,
-      "max": 16363.170919,
-      "p(90)": 5825.88329
-    },
-    "group_duration": {
-      "min": 5004.234563,
-      "med": 5157.384697,
-      "max": 16363.11253,
-      "p(90)": 5825.8656284,
-      "p(95)": 5976.241855,
-      "p(99)": 14966.605933059998,
-      "avg": 5496.64447117379
-    },
-    "http_req_failed": {
-      "passes": 0,
-      "fails": 63052,
-      "thresholds": {
-        "rate<0.01": false
-      },
-      "value": 0
-    }
-  },
-  "root_group": {
-    "path": "",
-    "id": "d41d8cd98f00b204e9800998ecf8427e",
-    "groups": {
-      "User Journey Flow": {
-        "name": "User Journey Flow",
-        "path": "::User Journey Flow",
-        "id": "327fdd3d15d4b91d8311f0cde569c37a",
-        "groups": {},
+    "metrics": {
+        "http_req_blocked": {
+            "avg": 0.010334367630057836,
+            "min": 0.000677,
+            "med": 0.002113,
+            "max": 14.68875,
+            "p(90)": 0.004625600000000002,
+            "p(95)": 0.014388599999999988,
+            "p(99)": 0.18046355999999886
+        },
+        "iteration_duration": {
+            "avg": 5412.068486957948,
+            "min": 5007.2772,
+            "med": 5207.45324,
+            "max": 15255.196604,
+            "p(90)": 5837.429143800003,
+            "p(95)": 5983.120943299998,
+            "p(99)": 9162.244930719995
+        },
+        "http_req_connecting": {
+            "max": 14.655694,
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0.13559483999999997,
+            "avg": 0.006006309872832376,
+            "min": 0,
+            "med": 0
+        },
         "checks": {
-          "GET /users status 200": {
-            "path": "::User Journey Flow::GET /users status 200",
-            "id": "befea0a317abbc21f132e94f1fee87ec",
-            "passes": 15763,
+            "passes": 21625,
             "fails": 0,
-            "name": "GET /users status 200"
-          },
-          "GET /users/:id status 200": {
-            "name": "GET /users/:id status 200",
-            "path": "::User Journey Flow::GET /users/:id status 200",
-            "id": "b224eaea9f6270386aac2d5b9e114d27",
-            "passes": 15763,
-            "fails": 0
-          },
-          "GET /posts?userId status 200": {
-            "name": "GET /posts?userId status 200",
-            "path": "::User Journey Flow::GET /posts?userId status 200",
-            "id": "42f749d22dbd3ca8c04de083a66e75dd",
-            "passes": 15763,
-            "fails": 0
-          },
-          "POST /posts status 201": {
-            "id": "52c97eebb9a6cf4cd8ed1ccd8fc1c78e",
-            "passes": 15763,
-            "fails": 0,
-            "name": "POST /posts status 201",
-            "path": "::User Journey Flow::POST /posts status 201"
-          }
+            "value": 1
+        },
+        "data_received": {
+            "count": 5575427603,
+            "rate": 99709208.70863278
+        },
+        "iterations": {
+            "count": 4827,
+            "rate": 86.32456283309944
+        },
+        "http_req_waiting": {
+            "p(90)": 258.0711736000002,
+            "p(95)": 305.8117998,
+            "p(99)": 378.9961027599999,
+            "avg": 131.04494993512105,
+            "min": 0.031717,
+            "med": 64.03714,
+            "max": 14149.591658
+        },
+        "vus": {
+            "value": 1363,
+            "min": 12,
+            "max": 1363
+        },
+        "vus_max": {
+            "value": 2000,
+            "min": 2000,
+            "max": 2000
+        },
+        "group_duration": {
+            "avg": 5412.039268360056,
+            "min": 5007.260402,
+            "med": 5207.428718,
+            "max": 15255.177771,
+            "p(90)": 5837.410822200003,
+            "p(95)": 5983.101145599998,
+            "p(99)": 9162.219093599993
+        },
+        "http_req_duration": {
+            "med": 65.160371,
+            "max": 14155.54001,
+            "p(90)": 259.2118284000004,
+            "p(95)": 307.07989919999994,
+            "p(99)": 380.09656587999945,
+            "avg": 132.64128313946787,
+            "min": 0.039364,
+            "thresholds": {
+                "p(95)<300": true,
+                "p(99)<600": false
+            }
+        },
+        "http_req_tls_handshaking": {
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "max": 0,
+            "p(90)": 0,
+            "p(95)": 0,
+            "p(99)": 0
+        },
+        "http_req_receiving": {
+            "max": 20.121338,
+            "p(90)": 5.826059000000001,
+            "p(95)": 6.076842,
+            "p(99)": 8.576030039999981,
+            "avg": 1.588312740947981,
+            "min": 0.003365,
+            "med": 0.013616
+        },
+        "data_sent": {
+            "count": 2839026,
+            "rate": 50772.25571199564
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 21625,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "http_req_duration{expected_response:true}": {
+            "p(95)": 307.07989919999994,
+            "p(99)": 380.09656587999945,
+            "avg": 132.64128313946787,
+            "min": 0.039364,
+            "med": 65.160371,
+            "max": 14155.54001,
+            "p(90)": 259.2118284000004
+        },
+        "http_req_sending": {
+            "med": 0.005861,
+            "max": 0.439348,
+            "p(90)": 0.013734400000000008,
+            "p(95)": 0.021195799999999997,
+            "p(99)": 0.04840911999999978,
+            "avg": 0.00802046339884398,
+            "min": 0.001938
+        },
+        "http_reqs": {
+            "count": 21625,
+            "rate": 386.7347568398125
         }
-      }
     },
-    "checks": {},
-    "name": ""
-  }
+    "root_group": {
+        "groups": {
+            "User Journey Flow": {
+                "checks": {
+                    "GET /users status 200": {
+                        "passes": 5720,
+                        "fails": 0,
+                        "name": "GET /users status 200",
+                        "path": "::User Journey Flow::GET /users status 200",
+                        "id": "befea0a317abbc21f132e94f1fee87ec"
+                    },
+                    "GET /users/:id status 200": {
+                        "id": "b224eaea9f6270386aac2d5b9e114d27",
+                        "passes": 5544,
+                        "fails": 0,
+                        "name": "GET /users/:id status 200",
+                        "path": "::User Journey Flow::GET /users/:id status 200"
+                    },
+                    "GET /posts?userId status 200": {
+                        "name": "GET /posts?userId status 200",
+                        "path": "::User Journey Flow::GET /posts?userId status 200",
+                        "id": "42f749d22dbd3ca8c04de083a66e75dd",
+                        "passes": 5342,
+                        "fails": 0
+                    },
+                    "POST /posts status 201": {
+                        "name": "POST /posts status 201",
+                        "path": "::User Journey Flow::POST /posts status 201",
+                        "id": "52c97eebb9a6cf4cd8ed1ccd8fc1c78e",
+                        "passes": 5019,
+                        "fails": 0
+                    }
+                },
+                "name": "User Journey Flow",
+                "path": "::User Journey Flow",
+                "id": "327fdd3d15d4b91d8311f0cde569c37a",
+                "groups": {}
+            }
+        },
+        "checks": {},
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e"
+    }
 }

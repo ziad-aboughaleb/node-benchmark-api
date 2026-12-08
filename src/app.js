@@ -7,7 +7,7 @@ import { pipeline } from "node:stream/promises";
 
 const router = findMyWay({ ignoreTrailingSlash: true });
 const MAX_BODY_SIZE = 1024 * 1024; // 1MB
-const STREAM_CHUNK_SIZE = 16 * 1024; // 16KB
+const STREAM_CHUNK_SIZE = 64 * 1024; // 64KB
 
 function* jsonArrayGenerator(iterator) {
   let chunk = "[";
