@@ -17,8 +17,12 @@ export function getPosts(req, res) {
     return res.json(400, { error: "userId must be a valid number" });
   }
 
-  const posts = userId ? getPostsByUserStmt.all(userId) : getAllPostsStmt.all();
-  res.json(200, posts);
+  if (userId) {
+    const posts = getPostsByUserStmt.all(userId);
+    return res.json(200, posts);
+  }
+
+  return res.streamJsonArray(getAllPostsStmt.iterate());
 }
 
 export function createPost(req, res) {

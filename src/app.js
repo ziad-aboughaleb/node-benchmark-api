@@ -2,8 +2,29 @@ import findMyWay from "find-my-way";
 import { getAllUsers, getUserById, createUser } from "./routes/users.js";
 import { getPosts, createPost } from "./routes/posts.js";
 
+import { Readable } from "node:stream";
+import { pipeline } from "node:stream/promises";
+
 const router = findMyWay({ ignoreTrailingSlash: true });
 const MAX_BODY_SIZE = 1024 * 1024; // 1MB
+const STREAM_CHUNK_SIZE = 16 * 1024; // 16KB
+
+function* jsonArrayGenerator(iterator) {
+  let chunk = "[";
+  let isFirst = true;
+
+  for (const row of iterator) {
+    chunk += (isFirst ? "" : ",") + JSON.stringify(row);
+    isFirst = false;
+
+    if (chunk.length >= STREAM_CHUNK_SIZE) {
+      yield chunk;
+      chunk = "";
+    }
+  }
+
+  yield chunk + "]";
+}
 
 function parseBody(req) {
   return new Promise((resolve, reject) => {
@@ -37,6 +58,14 @@ async function handleRequest(req, res) {
     res.end(JSON.stringify(data));
   };
 
+  res.streamJsonArray = async (iterator, statusCode = 200) => {
+    if (res.headersSent) return;
+    res.writeHead(statusCode, { "Content-Type": "application/json" });
+
+    const stream = Readable.from(jsonArrayGenerator(iterator));
+    await pipeline(stream, res);
+  };
+
   // Match route first (avoids parsing bodies for 404s)
   const url = new URL(req.url, `http://${req.headers.host || "localhost"}`);
   req.query = Object.fromEntries(url.searchParams);
@@ -62,8 +91,11 @@ async function handleRequest(req, res) {
   try {
     await match.handler(req, res, match.params);
   } catch (err) {
+    if (err.code === "ERR_STREAM_PREMATURE_CLOSE") return;
     console.error("Handler error:", err);
-    res.json(500, { error: "Internal server error" });
+    if (!res.headersSent) {
+      res.json(500, { error: "Internal server error" });
+    }
   }
 }
 

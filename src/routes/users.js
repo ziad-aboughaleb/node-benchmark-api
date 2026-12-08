@@ -12,8 +12,7 @@ const insertUserStmt = db.prepare(
 );
 
 export function getAllUsers(_req, res) {
-  const users = getAllUsersStmt.all();
-  res.json(200, users);
+  return res.streamJsonArray(getAllUsersStmt.iterate());
 }
 
 export function getUserById(_req, res, params) {
