@@ -1,26 +1,27 @@
 import db from "../db/index.js";
 
-export async function getPosts(req, res) {
+const getPostsByUserStmt = db.prepare(
+  "SELECT id, user_id, title, body, created_at FROM posts WHERE user_id = ?",
+);
+const getAllPostsStmt = db.prepare(
+  "SELECT id, user_id, title, body, created_at FROM posts",
+);
+const insertPostStmt = db.prepare(
+  "INSERT INTO posts (user_id, title, body) VALUES (?, ?, ?)",
+);
+
+export function getPosts(req, res) {
   const userId = req.query.userId ? Number(req.query.userId) : null;
 
   if (req.query.userId && Number.isNaN(userId)) {
     return res.json(400, { error: "userId must be a valid number" });
   }
 
-  const posts = userId
-    ? db
-        .prepare(
-          "SELECT id, user_id, title, body, created_at FROM posts WHERE user_id = ?",
-        )
-        .all(userId)
-    : db
-        .prepare("SELECT id, user_id, title, body, created_at FROM posts")
-        .all();
-
+  const posts = userId ? getPostsByUserStmt.all(userId) : getAllPostsStmt.all();
   res.json(200, posts);
 }
 
-export async function createPost(req, res) {
+export function createPost(req, res) {
   const { userId, title, body } = req.body;
 
   if (!userId || !title || !body) {
@@ -30,11 +31,8 @@ export async function createPost(req, res) {
   }
 
   try {
-    const result = db
-      .prepare("INSERT INTO posts (user_id, title, body) VALUES (?, ?, ?)")
-      .run(userId, title, body);
-
-    res.json(201, { id: result.lastInsertRowid });
+    const result = insertPostStmt.run(userId, title, body);
+    res.json(201, { id: Number(result.lastInsertRowid) });
   } catch (err) {
     if (err.code === "SQLITE_CONSTRAINT_FOREIGNKEY") {
       return res.json(400, { error: "Invalid userId: user does not exist" });

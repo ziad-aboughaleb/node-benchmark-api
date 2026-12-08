@@ -10,7 +10,16 @@ mkdirSync(dirname(dbPath), { recursive: true });
 
 const db = new Database(dbPath);
 
+// Concurrency & durability tuning
+db.pragma("journal_mode = WAL");
+db.pragma("synchronous = NORMAL");
+db.pragma("busy_timeout = 5000");
 db.pragma("foreign_keys = ON");
+
+// Memory & I/O tuning
+db.pragma("cache_size = -64000"); // 64 MB page cache
+db.pragma("temp_store = MEMORY");
+db.pragma("mmap_size = 268435456"); // 256 MB memory-mapped I/O
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS users (
@@ -28,6 +37,8 @@ db.exec(`
     body TEXT NOT NULL,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP
   );
+
+  CREATE INDEX IF NOT EXISTS idx_posts_user_id ON posts(user_id);
 `);
 
 export default db;

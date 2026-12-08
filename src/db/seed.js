@@ -9,25 +9,10 @@ const POST_COUNT = 50_000;
 console.log("Resetting tables...");
 db.exec(`
   PRAGMA foreign_keys = OFF;
-  DROP TABLE IF EXISTS posts;
-  DROP TABLE IF EXISTS users;
+  DELETE FROM posts;
+  DELETE FROM users;
+  DELETE FROM sqlite_sequence WHERE name IN ('users', 'posts');
   PRAGMA foreign_keys = ON;
-
-  CREATE TABLE users (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name TEXT NOT NULL,
-    email TEXT UNIQUE NOT NULL,
-    password TEXT NOT NULL,
-    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
-  );
-
-  CREATE TABLE posts (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-    title TEXT NOT NULL,
-    body TEXT NOT NULL,
-    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
-  );
 `);
 
 console.log(`Seeding ${USER_COUNT.toLocaleString()} users...`);
