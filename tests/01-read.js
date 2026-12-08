@@ -11,8 +11,13 @@ export const options = {
     { duration: "15s", target: 0 },
   ],
   thresholds: {
-    http_req_duration: ["p(95)<150", "p(99)<300"],
-    http_req_failed: ["rate<0.01"],
+    http_req_duration: [
+      { threshold: "p(95)<150", abortOnFail: true, delayAbortEval: "10s" },
+      { threshold: "p(99)<300", abortOnFail: true, delayAbortEval: "10s" },
+    ],
+    http_req_failed: [
+      { threshold: "rate<0.01", abortOnFail: true, delayAbortEval: "10s" },
+    ],
   },
 };
 

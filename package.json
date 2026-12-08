@@ -13,7 +13,7 @@
     "test:cpu": "npm run k6 -- --summary-export=tests/results/03-cpu.json tests/03-cpu.js",
     "test:journey": "npm run k6 -- --summary-export=tests/results/04-journey.json tests/04-journey.js",
     "report": "node tests/reports/generate-report.js",
-    "test:all": "bash -c 'npm run start:4c8g & PID=$!; trap \"kill $PID 2>/dev/null\" EXIT; sleep 1; npm run seed && npm run test:read && npm run test:write && npm run seed && npm run test:cpu && npm run seed && npm run test:journey && npm run report'"
+    "test:all": "npm run seed || exit 1; npm run test:read; npm run test:write; npm run seed && npm run test:cpu; npm run seed && npm run test:journey; npm run report"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
