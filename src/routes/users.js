@@ -3,8 +3,8 @@ import bcrypt from "bcrypt";
 import { responseCache } from "../cache.js";
 import { enqueueWrite } from "../db/write-batcher.js";
 
-const BCRYPT_ROUNDS = 10;
-const MAX_IN_FLIGHT_HASHES = 85;
+const BCRYPT_ROUNDS = 8;
+const MAX_IN_FLIGHT_HASHES = 45;
 let inFlightHashes = 0;
 
 const getAllUsersStmt = db.prepare(
