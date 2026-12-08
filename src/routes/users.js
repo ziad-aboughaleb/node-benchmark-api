@@ -1,6 +1,7 @@
 import db from "../db/index.js";
 import bcrypt from "bcrypt";
 import { responseCache } from "../cache.js";
+import { enqueueWrite } from "../db/write-batcher.js";
 
 const getAllUsersStmt = db.prepare(
   "SELECT id, name, email, created_at FROM users",
@@ -52,10 +53,12 @@ export async function createUser(req, res) {
   const passwordHash = await bcrypt.hash(password, 12);
 
   try {
-    const result = insertUserStmt.run(name, email, passwordHash);
+    const result = await enqueueWrite(() =>
+      insertUserStmt.run(name, email, passwordHash),
+    );
     responseCache.delete("users:all");
 
-    res.json(201, { id: Number(result.lastInsertRowid) });
+    return res.json(201, { id: Number(result.lastInsertRowid) });
   } catch (err) {
     if (err.code === "SQLITE_CONSTRAINT_UNIQUE") {
       return res.json(409, { error: "Email already exists" });
