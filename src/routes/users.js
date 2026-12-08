@@ -3,12 +3,15 @@ import bcrypt from "bcrypt";
 import { responseCache } from "../cache.js";
 import { enqueueWrite } from "../db/write-batcher.js";
 
+const BCRYPT_ROUNDS = 10;
+
 const getAllUsersStmt = db.prepare(
   "SELECT id, name, email, created_at FROM users",
 );
 const getUserByIdStmt = db.prepare(
   "SELECT id, name, email, created_at FROM users WHERE id = ?",
 );
+const checkEmailStmt = db.prepare("SELECT 1 FROM users WHERE email = ?");
 const insertUserStmt = db.prepare(
   "INSERT INTO users (name, email, password) VALUES (?, ?, ?)",
 );
@@ -50,7 +53,11 @@ export async function createUser(req, res) {
     });
   }
 
-  const passwordHash = await bcrypt.hash(password, 12);
+  if (checkEmailStmt.get(email)) {
+    return res.json(409, { error: "Email already exists" });
+  }
+
+  const passwordHash = await bcrypt.hash(password, BCRYPT_ROUNDS);
 
   try {
     const result = await enqueueWrite(() =>
