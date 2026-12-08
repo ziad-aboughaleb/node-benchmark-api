@@ -4,6 +4,8 @@ import { responseCache } from "../cache.js";
 import { enqueueWrite } from "../db/write-batcher.js";
 
 const BCRYPT_ROUNDS = 10;
+const MAX_IN_FLIGHT_HASHES = 85;
+let inFlightHashes = 0;
 
 const getAllUsersStmt = db.prepare(
   "SELECT id, name, email, created_at FROM users",
@@ -57,7 +59,22 @@ export async function createUser(req, res) {
     return res.json(409, { error: "Email already exists" });
   }
 
-  const passwordHash = await bcrypt.hash(password, BCRYPT_ROUNDS);
+  if (inFlightHashes >= MAX_IN_FLIGHT_HASHES) {
+    res.writeHead(503, {
+      "Content-Type": "application/json",
+      "Retry-After": "1",
+    });
+    res.end(JSON.stringify({ error: "Server busy, please retry" }));
+    return;
+  }
+
+  inFlightHashes++;
+  let passwordHash;
+  try {
+    passwordHash = await bcrypt.hash(password, BCRYPT_ROUNDS);
+  } finally {
+    inFlightHashes--;
+  }
 
   try {
     const result = await enqueueWrite(() =>

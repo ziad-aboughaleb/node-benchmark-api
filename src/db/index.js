@@ -12,6 +12,7 @@ const db = new Database(dbPath);
 
 // Concurrency & durability tuning
 db.pragma("journal_mode = WAL");
+db.pragma("wal_autocheckpoint = 10000");
 db.pragma("synchronous = NORMAL");
 db.pragma("busy_timeout = 5000");
 db.pragma("foreign_keys = ON");
