@@ -1,0 +1,237 @@
+{
+  "reportIndex": 4,
+  "date": "2026-12-08T16:25:07.141Z",
+  "nodeVersion": "v26.13.1",
+  "suites": {
+    "01-read.json": {
+      "totalRequests": 4198798,
+      "rps": 55983.001859555625,
+      "maxVus": 2500,
+      "errorRate": 0,
+      "failedRequests": 0,
+      "passedRequests": 4198798,
+      "checksPassRate": 1,
+      "dataReceivedBytes": 1810621190,
+      "dataReceivedRate": 24141196.944154214,
+      "dataSentBytes": 478608473,
+      "dataSentRate": 6381335.571265414,
+      "latency": {
+        "avg": 20.564045678569496,
+        "med": 17.459274999999998,
+        "p90": 36.0728784,
+        "p95": 42.79203595,
+        "p99": 59.35568753999997,
+        "max": 12526.966005
+      },
+      "ttfb": {
+        "avg": 20.531021935720847,
+        "med": 17.4375945,
+        "p90": 36.0340391,
+        "p95": 42.71805575,
+        "p99": 59.089570799999905,
+        "max": 12526.939552
+      },
+      "tcpConnect": {
+        "avg": 0.00022856555114106445,
+        "p95": 0,
+        "max": 33.716025
+      },
+      "socketBlocked": {
+        "avg": 0.0012944574054282007,
+        "p95": 0.00211,
+        "max": 33.962338
+      },
+      "endpoints": {},
+      "thresholds": {
+        "http_req_failed: rate<0.01": true,
+        "http_req_duration: p(95)<150": true,
+        "http_req_duration: p(99)<300": true
+      },
+      "checks": {
+        "status is 200": {
+          "passes": 4198798,
+          "fails": 0,
+          "total": 4198798,
+          "rate": 1
+        }
+      }
+    },
+    "02-write.json": {
+      "totalRequests": 745420,
+      "rps": 9929.11125141419,
+      "maxVus": 1000,
+      "errorRate": 0,
+      "failedRequests": 0,
+      "passedRequests": 745420,
+      "checksPassRate": 1,
+      "dataReceivedBytes": 239670635,
+      "dataReceivedRate": 3192450.4287677864,
+      "dataSentBytes": 165924054,
+      "dataSentRate": 2210134.409395583,
+      "latency": {
+        "avg": 42.081295622840415,
+        "med": 11.790478499999999,
+        "p90": 120.97640899999999,
+        "p95": 133.61934624999992,
+        "p99": 174.77870486999947,
+        "max": 15569.524038
+      },
+      "ttfb": {
+        "avg": 42.056572205749504,
+        "med": 11.755602,
+        "p90": 120.93921849999997,
+        "p95": 133.5735866999998,
+        "p99": 174.7448716499999,
+        "max": 15569.455792
+      },
+      "tcpConnect": {
+        "avg": 0.00022732546349708916,
+        "p95": 0,
+        "max": 9.312172
+      },
+      "socketBlocked": {
+        "avg": 0.0019776018097181188,
+        "p95": 0.004278,
+        "max": 9.425127
+      },
+      "endpoints": {},
+      "thresholds": {
+        "http_req_failed: rate<0.01": true,
+        "http_req_duration: p(95)<150": true,
+        "http_req_duration: p(99)<350": true
+      },
+      "checks": {
+        "status is 201": {
+          "passes": 745420,
+          "fails": 0,
+          "total": 745420,
+          "rate": 1
+        }
+      }
+    },
+    "03-cpu.json": {
+      "totalRequests": 248,
+      "rps": 20.77897180239459,
+      "maxVus": 1000,
+      "errorRate": 0,
+      "failedRequests": 0,
+      "passedRequests": 248,
+      "checksPassRate": 1,
+      "dataReceivedBytes": 47120,
+      "dataReceivedRate": 3948.0046424549723,
+      "dataSentBytes": 70755,
+      "dataSentRate": 5928.29092692915,
+      "latency": {
+        "avg": 1166.8194069758056,
+        "med": 1141.049367,
+        "p90": 2035.3211302,
+        "p95": 2115.36389295,
+        "p99": 2217.02026462,
+        "max": 2235.89862
+      },
+      "ttfb": {
+        "avg": 1166.76218358871,
+        "med": 1140.9972699999998,
+        "p90": 2035.2585638,
+        "p95": 2115.3186880499998,
+        "p99": 2216.9576514699997,
+        "max": 2235.844395
+      },
+      "tcpConnect": {
+        "avg": 0.025532826612903226,
+        "p95": 0.1374548999999999,
+        "max": 0.690366
+      },
+      "socketBlocked": {
+        "avg": 0.03825133467741935,
+        "p95": 0.18269099999999994,
+        "max": 1.135118
+      },
+      "endpoints": {},
+      "thresholds": {
+        "http_req_failed: rate<0.05": true,
+        "http_req_duration: p(95)<1500": false,
+        "http_req_duration: p(99)<3000": true
+      },
+      "checks": {
+        "status is 201": {
+          "passes": 248,
+          "fails": 0,
+          "total": 248,
+          "rate": 1
+        }
+      }
+    },
+    "04-journey.json": {
+      "totalRequests": 67548,
+      "rps": 714.3475847368413,
+      "maxVus": 2000,
+      "errorRate": 0,
+      "failedRequests": 0,
+      "passedRequests": 67548,
+      "checksPassRate": 1,
+      "dataReceivedBytes": 16456676121,
+      "dataReceivedRate": 174036046.06846687,
+      "dataSentBytes": 8775474,
+      "dataSentRate": 92804.20821965043,
+      "latency": {
+        "avg": 0.8480720524515901,
+        "med": 0.5694465,
+        "p90": 1.6608855,
+        "p95": 2.2892277999999897,
+        "p99": 5.06674162999999,
+        "max": 23.238503
+      },
+      "ttfb": {
+        "avg": 0.6837944097530689,
+        "med": 0.408515,
+        "p90": 1.379545,
+        "p95": 2.0271245499999995,
+        "p99": 4.737805019999992,
+        "max": 18.253775
+      },
+      "tcpConnect": {
+        "avg": 0.006106704432403626,
+        "p95": 0,
+        "max": 12.698782
+      },
+      "socketBlocked": {
+        "avg": 0.013782264152898559,
+        "p95": 0.014224299999999988,
+        "max": 12.762864
+      },
+      "endpoints": {},
+      "thresholds": {
+        "http_req_failed: rate<0.01": true,
+        "http_req_duration: p(95)<300": true,
+        "http_req_duration: p(99)<600": true
+      },
+      "checks": {
+        "GET /users status 200": {
+          "passes": 16887,
+          "fails": 0,
+          "total": 16887,
+          "rate": 1
+        },
+        "GET /users/:id status 200": {
+          "passes": 16887,
+          "fails": 0,
+          "total": 16887,
+          "rate": 1
+        },
+        "GET /posts?userId status 200": {
+          "passes": 16887,
+          "fails": 0,
+          "total": 16887,
+          "rate": 1
+        },
+        "POST /posts status 201": {
+          "passes": 16887,
+          "fails": 0,
+          "total": 16887,
+          "rate": 1
+        }
+      }
+    }
+  }
+}
