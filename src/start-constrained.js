@@ -3,9 +3,8 @@ import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-const projectRoot = join(__dirname, "../..");
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const projectRoot = join(__dirname, "..");
 
 const args = [
   "--user",
@@ -16,8 +15,10 @@ const args = [
   "CPUQuota=400%",
   "-p",
   "MemoryMax=8G",
-  "npm",
-  "start",
+  "-p",
+  "MemorySwapMax=0",
+  "node",
+  "src/server.js",
 ];
 
 const child = spawn("systemd-run", args, {
@@ -27,12 +28,9 @@ const child = spawn("systemd-run", args, {
 });
 
 child.on("exit", (code, signal) => {
-  if (signal) {
-    console.error(`Server process killed by signal: ${signal}`);
-  } else if (code !== 0) {
-    console.error(`Server exited with code: ${code}`);
-  }
-  process.exit(code || 0);
+  if (signal) console.error(`Server process killed by signal: ${signal}`);
+  else if (code !== 0) console.error(`Server exited with code: ${code}`);
+  process.exit(code ?? 0);
 });
 
 child.on("error", (err) => {
@@ -42,6 +40,3 @@ child.on("error", (err) => {
 
 process.on("SIGINT", () => child.kill("SIGINT"));
 process.on("SIGTERM", () => child.kill("SIGTERM"));
-
-console.log("Starting server with systemd constraints (4 CPUs, 8GB RAM)...");
-console.log("Command:", "systemd-run", args.join(" "));
