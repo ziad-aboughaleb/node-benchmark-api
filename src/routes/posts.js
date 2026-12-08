@@ -1,4 +1,5 @@
 import db from "../db/index.js";
+import { responseCache } from "../cache.js";
 
 const getPostsByUserStmt = db.prepare(
   "SELECT id, user_id, title, body, created_at FROM posts WHERE user_id = ?",
@@ -18,8 +19,15 @@ export function getPosts(req, res) {
   }
 
   if (userId) {
+    const cacheKey = `posts:user:${userId}`;
+    const cached = responseCache.get(cacheKey);
+    if (cached) {
+      return res.sendBuffer(200, cached);
+    }
+
     const posts = getPostsByUserStmt.all(userId);
-    return res.json(200, posts);
+    const buf = responseCache.setJson(cacheKey, posts);
+    return res.sendBuffer(200, buf);
   }
 
   return res.streamJsonArray(getAllPostsStmt.iterate());
@@ -36,6 +44,7 @@ export function createPost(req, res) {
 
   try {
     const result = insertPostStmt.run(userId, title, body);
+    responseCache.delete(`posts:user:${Number(userId)}`);
     res.json(201, { id: Number(result.lastInsertRowid) });
   } catch (err) {
     if (err.code === "SQLITE_CONSTRAINT_FOREIGNKEY") {

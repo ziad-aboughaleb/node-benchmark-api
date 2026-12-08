@@ -9,7 +9,7 @@ const router = findMyWay({ ignoreTrailingSlash: true });
 const MAX_BODY_SIZE = 1024 * 1024; // 1MB
 const STREAM_CHUNK_SIZE = 64 * 1024; // 64KB
 
-function* jsonArrayGenerator(iterator) {
+function* jsonArrayGenerator(iterator, chunks = null) {
   let chunk = "[";
   let isFirst = true;
 
@@ -18,12 +18,15 @@ function* jsonArrayGenerator(iterator) {
     isFirst = false;
 
     if (chunk.length >= STREAM_CHUNK_SIZE) {
+      if (chunks) chunks.push(Buffer.from(chunk));
       yield chunk;
       chunk = "";
     }
   }
 
-  yield chunk + "]";
+  const finalChunk = chunk + "]";
+  if (chunks) chunks.push(Buffer.from(finalChunk));
+  yield finalChunk;
 }
 
 function parseBody(req) {
@@ -58,12 +61,28 @@ async function handleRequest(req, res) {
     res.end(JSON.stringify(data));
   };
 
-  res.streamJsonArray = async (iterator, statusCode = 200) => {
+  res.streamJsonArray = async (
+    iterator,
+    { statusCode = 200, onComplete } = {},
+  ) => {
     if (res.headersSent) return;
     res.writeHead(statusCode, { "Content-Type": "application/json" });
 
-    const stream = Readable.from(jsonArrayGenerator(iterator));
-    await pipeline(stream, res);
+    const chunks = onComplete ? [] : null;
+    await pipeline(Readable.from(jsonArrayGenerator(iterator, chunks)), res);
+
+    if (onComplete && chunks) {
+      onComplete(Buffer.concat(chunks));
+    }
+  };
+
+  res.sendBuffer = (statusCode, buf) => {
+    if (res.headersSent) return;
+    res.writeHead(statusCode, {
+      "Content-Type": "application/json",
+      "Content-Length": buf.length,
+    });
+    res.end(buf);
   };
 
   // Match route first (avoids parsing bodies for 404s)

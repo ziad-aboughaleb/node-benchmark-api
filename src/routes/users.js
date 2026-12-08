@@ -1,5 +1,6 @@
 import db from "../db/index.js";
 import bcrypt from "bcrypt";
+import { responseCache } from "../cache.js";
 
 const getAllUsersStmt = db.prepare(
   "SELECT id, name, email, created_at FROM users",
@@ -12,16 +13,31 @@ const insertUserStmt = db.prepare(
 );
 
 export function getAllUsers(_req, res) {
-  return res.streamJsonArray(getAllUsersStmt.iterate());
+  const cached = responseCache.get("users:all");
+  if (cached) {
+    return res.sendBuffer(200, cached);
+  }
+
+  return res.streamJsonArray(getAllUsersStmt.iterate(), {
+    onComplete: (buf) => responseCache.setBuffer("users:all", buf),
+  });
 }
 
 export function getUserById(_req, res, params) {
+  const cacheKey = `user:${params.id}`;
+  const cached = responseCache.get(cacheKey);
+  if (cached) {
+    return res.sendBuffer(200, cached);
+  }
+
   const user = getUserByIdStmt.get(params.id);
 
   if (!user) {
     return res.json(404, { error: "User not found" });
   }
-  res.json(200, user);
+
+  const buf = responseCache.setJson(cacheKey, user);
+  return res.sendBuffer(200, buf);
 }
 
 export async function createUser(req, res) {
@@ -37,6 +53,7 @@ export async function createUser(req, res) {
 
   try {
     const result = insertUserStmt.run(name, email, passwordHash);
+    responseCache.delete("users:all");
 
     res.json(201, { id: Number(result.lastInsertRowid) });
   } catch (err) {
