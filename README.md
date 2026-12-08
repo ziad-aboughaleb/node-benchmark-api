@@ -60,11 +60,11 @@ flowchart TD
         direction TB
         HTTP[http.createServer]
         ROUTER[find-my-way]
-        CACHE[responseCache: PreSerializedCache<br/>maxEntries=15,000 LRU Buffer]
-        WB[write-batcher: setImmediate<br/>MAX_BATCH_SIZE=100]
-        BC[bcrypt on libuv<br/>BCRYPT_ROUNDS=8]
-        INFL[inFlightHashes circuit-breaker<br/>MAX_IN_FLIGHT_HASHES=90]
-        DB[(SQLite: benchmark.db<br/>WAL + -wal + -shm<br/>cache_size=-64000 (64 MB)<br/>mmap_size=256 MB<br/>synchronous=NORMAL<br/>wal_autocheckpoint=0)]
+        CACHE["responseCache: PreSerializedCache<br/>maxEntries=15,000 LRU Buffer"]
+        WB["write-batcher: setImmediate<br/>MAX_BATCH_SIZE=100"]
+        BC["bcrypt on libuv<br/>BCRYPT_ROUNDS=8"]
+        INFL["inFlightHashes circuit-breaker<br/>MAX_IN_FLIGHT_HASHES=90"]
+        DB[("SQLite: benchmark.db<br/>WAL + -wal + -shm<br/>cache_size=-64000 (64 MB)<br/>mmap_size=256 MB<br/>synchronous=NORMAL<br/>wal_autocheckpoint=0")]
     end
 
     HTTP --> ROUTER
@@ -171,7 +171,7 @@ flowchart TD
 - **Bottleneck:** Single HTTP thread capped at ~53k RPS; `wal_autocheckpoint=10000` still blocks writers on flush; bcrypt cost 10 still saturates at ~80 hashes/s.
 - **Decision:** `server.js` forks **4 workers** (SO_REUSEPORT on Linux 3.9+); `wal_autocheckpoint=0` + `setInterval(() => db.pragma('wal_checkpoint(PASSIVE)'), 1000).unref()` on worker 1 only; `BCRYPT_ROUNDS=8` (~12 ms/hash → ~320 hashes/s); `MAX_IN_FLIGHT_HASHES=90`.
 - **Trade-off:** 4× memory (each worker owns `responseCache` + prepared statements); `PASSIVE` checkpoint never blocks writers but can leave WAL frames uncheckpointed on crash (recovery replays WAL — safe with `synchronous=NORMAL`); cost 8 = 16× weaker than cost 12 (benchmark threat model only).
-- **Impact:** **Read +1,892% RPS (70,269)**, **CPU +925% RPS (209)** with **6.14% errors** (open-loop sustainable), Write 11,578 RPS, Mixed Journey 715 RPS / 1.52 ms P95. [report-7](tests/reports/report-7.md)
+- **Impact:** **Read +1,892% RPS (70,269)**, **CPU +925% RPS (209)** with **6.14% errors** (open-loop sustainable), Write 11,578 RPS, Mixed Journey 715 RPS / 1.52 ms P95. [details](tests/benchmarks/optimization-7-case-study.md)
 
 ---
 
@@ -269,7 +269,7 @@ node-benchmark-api/
 │   ├── results/               # k6 JSON exports
 │   ├── reports/               # Markdown reports (0–7)
 │   │   └── generate-report.js # report generator
-│   └── benchmarks/            # Optimization case studies (1–6)
+│   └── benchmarks/            # Optimization case studies (1–7)
 └── README.md
 ```
 
