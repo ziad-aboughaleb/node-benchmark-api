@@ -3,6 +3,7 @@ import { check, group, sleep } from "k6";
 import { BASE_URL, JSON_HEADERS, randomUserId } from "./config.js";
 
 export const options = {
+  discardResponseBodies: true,
   stages: [
     { duration: "15s", target: 200 },
     { duration: "30s", target: 1000 },
@@ -21,21 +22,21 @@ export default function () {
   group("User Journey Flow", () => {
     let res = http.get(`${BASE_URL}/users`, {
       ...JSON_HEADERS,
-      name: "GET /users (list all)",
+      tags: { name: "GET /users (list all)" },
     });
     check(res, { "GET /users status 200": (r) => r.status === 200 });
     sleep(1);
 
     res = http.get(`${BASE_URL}/users/${userId}`, {
       ...JSON_HEADERS,
-      name: "GET /users/:id",
+      tags: { name: "GET /users/:id" },
     });
     check(res, { "GET /users/:id status 200": (r) => r.status === 200 });
     sleep(1);
 
     res = http.get(`${BASE_URL}/posts?userId=${userId}`, {
       ...JSON_HEADERS,
-      name: "GET /posts?userId",
+      tags: { name: "GET /posts?userId" },
     });
     check(res, { "GET /posts?userId status 200": (r) => r.status === 200 });
     sleep(2);
@@ -47,7 +48,7 @@ export default function () {
     });
     res = http.post(`${BASE_URL}/posts`, payload, {
       ...JSON_HEADERS,
-      name: "POST /posts",
+      tags: { name: "POST /posts" },
     });
     check(res, { "POST /posts status 201": (r) => r.status === 201 });
     sleep(1);

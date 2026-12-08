@@ -3,6 +3,7 @@ import { check } from "k6";
 import { BASE_URL, JSON_HEADERS, randomUserId } from "./config.js";
 
 export const options = {
+  discardResponseBodies: true,
   stages: [
     { duration: "10s", target: 50 },
     { duration: "20s", target: 250 },
@@ -22,6 +23,9 @@ export default function () {
     body: "Automated k6 write load test payload.",
   });
 
-  const res = http.post(`${BASE_URL}/posts`, payload, JSON_HEADERS);
+  const res = http.post(`${BASE_URL}/posts`, payload, {
+    ...JSON_HEADERS,
+    tags: { name: "POST /posts" },
+  });
   check(res, { "status is 201": (r) => r.status === 201 });
 }

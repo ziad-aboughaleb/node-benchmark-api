@@ -3,11 +3,16 @@ import db from "./index.js";
 const DUMMY_PASSWORD_HASH =
   "$2b$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LewdBPj/RK.PZvO.S";
 
-console.log("Dropping existing tables...");
-db.exec("DROP TABLE IF EXISTS posts; DROP TABLE IF EXISTS users;");
+const USER_COUNT = 10_000;
+const POST_COUNT = 50_000;
 
-console.log("Recreating tables...");
+console.log("Resetting tables...");
 db.exec(`
+  PRAGMA foreign_keys = OFF;
+  DROP TABLE IF EXISTS posts;
+  DROP TABLE IF EXISTS users;
+  PRAGMA foreign_keys = ON;
+
   CREATE TABLE users (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL,
@@ -18,33 +23,33 @@ db.exec(`
 
   CREATE TABLE posts (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    user_id INTEGER NOT NULL,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     title TEXT NOT NULL,
     body TEXT NOT NULL,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP
   );
 `);
 
-console.log("Seeding 10,000 users...");
+console.log(`Seeding ${USER_COUNT.toLocaleString()} users...`);
 const insertUser = db.prepare(
   "INSERT INTO users (name, email, password) VALUES (?, ?, ?)",
 );
 
-const userSeed = db.transaction(() => {
-  for (let i = 1; i <= 10000; i++) {
+const seedUsers = db.transaction((count) => {
+  for (let i = 1; i <= count; i++) {
     insertUser.run(`User ${i}`, `user${i}@example.com`, DUMMY_PASSWORD_HASH);
   }
 });
-userSeed();
+seedUsers(USER_COUNT);
 
-console.log("Seeding 50,000 posts...");
+console.log(`Seeding ${POST_COUNT.toLocaleString()} posts...`);
 const insertPost = db.prepare(
   "INSERT INTO posts (user_id, title, body) VALUES (?, ?, ?)",
 );
 
-const postSeed = db.transaction(() => {
-  for (let i = 1; i <= 50000; i++) {
-    const userId = Math.floor(Math.random() * 10000) + 1;
+const seedPosts = db.transaction((count, userCount) => {
+  for (let i = 1; i <= count; i++) {
+    const userId = ((i - 1) % userCount) + 1;
     insertPost.run(
       userId,
       `Post ${i} Title`,
@@ -52,11 +57,10 @@ const postSeed = db.transaction(() => {
     );
   }
 });
-postSeed();
+seedPosts(POST_COUNT, USER_COUNT);
 
-console.log("Seeding complete.");
-console.log(`Users: ${db.prepare("SELECT COUNT(*) as c FROM users").get().c}`);
-console.log(`Posts: ${db.prepare("SELECT COUNT(*) as c FROM posts").get().c}`);
+const userTotal = db.prepare("SELECT COUNT(*) as c FROM users").get().c;
+const postTotal = db.prepare("SELECT COUNT(*) as c FROM posts").get().c;
 
-console.log("Closing database connection...");
+console.log(`Seeding complete. Users: ${userTotal}, Posts: ${postTotal}`);
 db.close();

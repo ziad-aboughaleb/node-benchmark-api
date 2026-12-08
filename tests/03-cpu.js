@@ -3,6 +3,7 @@ import { check } from "k6";
 import { BASE_URL, JSON_HEADERS } from "./config.js";
 
 export const options = {
+  discardResponseBodies: true,
   stages: [
     { duration: "10s", target: 50 },
     { duration: "20s", target: 200 },
@@ -24,6 +25,9 @@ export default function () {
     password: "supersecretpassword",
   });
 
-  const res = http.post(`${BASE_URL}/users`, payload, JSON_HEADERS);
+  const res = http.post(`${BASE_URL}/users`, payload, {
+    ...JSON_HEADERS,
+    tags: { name: "POST /users (Bcrypt)" },
+  });
   check(res, { "status is 201": (r) => r.status === 201 });
 }

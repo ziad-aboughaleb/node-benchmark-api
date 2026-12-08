@@ -1,8 +1,9 @@
 import http from "k6/http";
-import { check, sleep } from "k6";
+import { check } from "k6";
 import { BASE_URL, JSON_HEADERS, randomUserId } from "./config.js";
 
 export const options = {
+  discardResponseBodies: true,
   stages: [
     { duration: "10s", target: 200 },
     { duration: "20s", target: 1000 },
@@ -28,6 +29,6 @@ export default function () {
     name = "GET /posts?userId=:id (FK scan)";
   }
 
-  const res = http.get(url, { ...JSON_HEADERS, name });
+  const res = http.get(url, { ...JSON_HEADERS, tags: { name } });
   check(res, { "status is 200": (r) => r.status === 200 });
 }

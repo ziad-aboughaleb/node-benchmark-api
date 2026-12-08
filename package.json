@@ -5,15 +5,15 @@
   "description": "Node.js REST API benchmark suite",
   "scripts": {
     "start": "node src/server.js",
-    "start:4c8g": "node src/scripts/start-constrained.js",
+    "start:4c8g": "node src/start-constrained.js",
     "seed": "node src/db/seed.js",
-    "k6": "mkdir -p src/results && k6 run --summary-trend-stats=\"avg,min,med,max,p(90),p(95),p(99)\"",
-    "test:read": "npm run k6 -- --summary-export=src/results/01-read.json src/tests/01-read.js",
-    "test:write": "npm run k6 -- --summary-export=src/results/02-write.json src/tests/02-write.js",
-    "test:cpu": "npm run k6 -- --summary-export=src/results/03-cpu.json src/tests/03-cpu.js",
-    "test:journey": "npm run k6 -- --summary-export=src/results/04-journey.json src/tests/04-journey.js",
-    "report": "node src/scripts/generate-report.js",
-    "test:all": "bash -c 'npm run start:4c8g & PID=$!; trap \"kill $PID 2>/dev/null\" EXIT; sleep 1; npm run seed && npm run test:read && npm run test:write && npm run seed && npm run test:cpu && npm run seed && npm run test:journey && npm run report -- src/benchmarks/latest.md'"
+    "k6": "mkdir -p tests/results && k6 run --summary-trend-stats=\"avg,min,med,max,p(90),p(95),p(99)\"",
+    "test:read": "npm run k6 -- --summary-export=tests/results/01-read.json tests/01-read.js",
+    "test:write": "npm run k6 -- --summary-export=tests/results/02-write.json tests/02-write.js",
+    "test:cpu": "npm run k6 -- --summary-export=tests/results/03-cpu.json tests/03-cpu.js",
+    "test:journey": "npm run k6 -- --summary-export=tests/results/04-journey.json tests/04-journey.js",
+    "report": "node tests/reports/generate-report.js",
+    "test:all": "bash -c 'npm run start:4c8g & PID=$!; trap \"kill $PID 2>/dev/null\" EXIT; sleep 1; npm run seed && npm run test:read && npm run test:write && npm run seed && npm run test:cpu && npm run seed && npm run test:journey && npm run report'"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
