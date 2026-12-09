@@ -16,24 +16,24 @@
 
 #### Benchmark Results (vs Previous Run)
 
-| Suite             | Metric | Before (`report-6`) | After (`report-7`) | Step Impact | vs Baseline (`report-0`) |
-| :---------------- | :----- | ------------------: | -----------------: | ----------: | -----------------------: |
-| **Read Stress**   | RPS    |              52,733 |             70,269 |  **+33.3%** |                  +1,892% |
-|                   | P95    |            42.72 ms |           27.54 ms |  **−35.5%** |                   −81.8% |
-|                   | P99    |            62.27 ms |           48.05 ms |  **−22.8%** |                   −71.1% |
-|                   | Errors |               0.00% |              0.00% |          0% |                     0.0% |
-| **Write Stress**  | RPS    |              16,992 |             11,578 |  **−31.9%** |                  +4,714% |
-|                   | P95    |            27.04 ms |           65.96 ms | **+143.9%** |                   −63.8% |
-|                   | P99    |           489.25 ms |          431.43 ms |  **−11.8%** |                   +37.4% |
-|                   | Errors |               0.00% |              0.00% |          0% |                     0.0% |
-| **CPU Stress**    | RPS    |               1,079 |                209 |  **−80.6%** |                  +925.2% |
-|                   | P95    |           293.13 ms |          905.26 ms | **+208.8%** |                   −57.5% |
-|                   | P99    |           833.95 ms |             1.20 s |  **+43.5%** |                   −46.0% |
+| Suite             | Metric | Before (`report-6`) | After (`report-7`) |   Step Impact | vs Baseline (`report-0`) |
+| :---------------- | :----- | ------------------: | -----------------: | ------------: | -----------------------: |
+| **Read Stress**   | RPS    |              52,733 |             70,269 |    **+33.3%** |                  +1,892% |
+|                   | P95    |            42.72 ms |           27.54 ms |    **−35.5%** |                   −81.8% |
+|                   | P99    |            62.27 ms |           48.05 ms |    **−22.8%** |                   −71.1% |
+|                   | Errors |               0.00% |              0.00% |            0% |                     0.0% |
+| **Write Stress**  | RPS    |              16,992 |             11,578 |    **−31.9%** |                  +4,714% |
+|                   | P95    |            27.04 ms |           65.96 ms |   **+143.9%** |                   −63.8% |
+|                   | P99    |           489.25 ms |          431.43 ms |    **−11.8%** |                   +37.4% |
+|                   | Errors |               0.00% |              0.00% |            0% |                     0.0% |
+| **CPU Stress**    | RPS    |               1,079 |                209 |    **−80.6%** |                  +925.2% |
+|                   | P95    |           293.13 ms |          905.26 ms |   **+208.8%** |                   −57.5% |
+|                   | P99    |           833.95 ms |             1.20 s |    **+43.5%** |                   −46.0% |
 |                   | Errors |              92.68% |              6.14% | **−86.5 pts** |                +6.14 pts |
-| **Mixed Journey** | RPS    |                 715 |                715 |          0% |                  +596.2% |
-|                   | P95    |             1.63 ms |            1.52 ms |   **−6.7%** |                   −99.7% |
-|                   | P99    |             3.18 ms |            2.37 ms |  **−25.5%** |                   −99.6% |
-|                   | Errors |               0.00% |              0.00% |          0% |                     0.0% |
+| **Mixed Journey** | RPS    |                 715 |                715 |            0% |                  +596.2% |
+|                   | P95    |             1.63 ms |            1.52 ms |     **−6.7%** |                   −99.7% |
+|                   | P99    |             3.18 ms |            2.37 ms |    **−25.5%** |                   −99.6% |
+|                   | Errors |               0.00% |              0.00% |            0% |                     0.0% |
 
 ---
 
@@ -49,4 +49,4 @@
   1. **Cross-worker cache invalidation:** Currently `responseCache.delete(...)` only invalidates the worker handling the `POST`; under mixed read/write traffic across 4 workers, other workers can serve stale cached entries until evicted.
   2. **Cluster-wide `MAX_IN_FLIGHT_HASHES` calibration:** Lowering per-worker `MAX_IN_FLIGHT_HASHES` from `90` to `~25–30` (`100–120` cluster-wide) aligns with 4-core `libuv` capacity (~200–320 hashes/s) to keep `201` P95 under `500 ms` without oversubscribing CPU.
   3. **Single-writer lock contention (`Write Stress P99 = 431.43 ms > 350 ms`):** Routing writes through a dedicated writer worker via IPC or tuning batch flush intervals avoids 4-process SQLite `SQLITE_BUSY` spin contention.
-  4. 
+  4.
