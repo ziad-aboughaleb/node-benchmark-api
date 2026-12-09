@@ -63,11 +63,11 @@ flowchart TD
         direction TB
         HTTP[http.createServer]
         ROUTER[find-my-way]
-        CACHE["responseCache: PreSerializedCache\nmaxEntries=15,000 LRU Buffer"]
-        WB["write-batcher: setImmediate\nMAX_BATCH_SIZE=100"]
-        BC["bcrypt on libuv\nBCRYPT_ROUNDS=8"]
-        INFL["inFlightHashes circuit-breaker\nMAX_IN_FLIGHT_HASHES=90"]
-        DB[("SQLite: benchmark.db\nWAL + -wal + -shm\ncache_size=-64000 (64 MB)\nmmap_size=256 MB\nsynchronous=NORMAL\nwal_autocheckpoint=0")]
+        CACHE["responseCache: PreSerializedCache<br/>maxEntries=15,000 LRU Buffer"]
+        WB["write-batcher: setImmediate<br/>MAX_BATCH_SIZE=100"]
+        BC["bcrypt on libuv<br/>BCRYPT_ROUNDS=8"]
+        INFL["inFlightHashes circuit-breaker<br/>MAX_IN_FLIGHT_HASHES=90"]
+        DB[("SQLite: benchmark.db<br/>WAL + -wal + -shm<br/>cache_size=-64000 (64 MB)<br/>mmap_size=256 MB<br/>synchronous=NORMAL<br/>wal_autocheckpoint=0")]
     end
 
     HTTP --> ROUTER
@@ -87,7 +87,7 @@ flowchart TD
     BC --> WB
     PST_CREATE --> WB
     WB -->|setImmediate batch| DB
-    DB -.->|PASSIVE checkpoint\nevery 1s (worker 1)| DB
+    DB -.->|"PASSIVE checkpoint<br/>every 1s (worker 1)"| DB
     CACHE -.->|invalidate on write| USR_CREATE
     CACHE -.->|invalidate on write| PST_CREATE
 ```
